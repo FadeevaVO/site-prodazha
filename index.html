@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Материалы к учебнику Own It</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    /* ====== БАЗОВЫЕ ЦВЕТА (в стиле OZON) ====== */
+    :root {
+      --ozon-blue: #005bff;
+      --ozon-blue-dark: #0040b3;
+      --ozon-red: #ff1f3d;
+      --bg-main: #f5f7fb;
+      --text-main: #111827;
+      --card-bg: #ffffff;
+      --border-soft: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ====== ШАПКА ====== */
+    header {
+      background: var(--ozon-blue);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .logo span {
+      color: var(--ozon-red);
+    }
+
+    .header-text {
+      font-size: 14px;
+      max-width: 420px;
+      opacity: 0.95;
+    }
+
+    /* ====== КОНТЕНТ ====== */
+    main {
+      max-width: 1200px;
+      margin: 24px auto 40px;
+      padding: 0 16px;
+    }
+
+    .page-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+      font-size: 14px;
+      color: #4b5563;
+      margin-bottom: 24px;
+    }
+
+    /* ====== СЕТКА КАРТОЧЕК ====== */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-image-wrapper {
+      position: relative;
+      padding-top: 65%;
+      overflow: hidden;
+      background: linear-gradient(135deg, #005bff 0%, #00a6ff 45%, #ffffff 100%);
+    }
+
+    .product-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .product-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .product-short {
+      font-size: 13px;
+      color: #6b7280;
+      flex: 1;
+    }
+
+    .product-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .product-price {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--ozon-blue-dark);
+    }
+
+    .product-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: #eff6ff;
+      color: var(--ozon-blue-dark);
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--ozon-red);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(248, 113, 113, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: #e11b35;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(248, 113, 113, 0.5);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid #d1d5db;
+      color: #4b5563;
+    }
+
+    .btn-ghost:hover {
+      background: #f3f4f6;
+    }
+
+    /* ====== МОДАЛЬНОЕ ОКНО ====== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none; /* Показываем через JS */
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      max-width: 880px;
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 0;
+    }
+
+    @media (max-width: 768px) {
+      .modal {
+        grid-template-columns: 1fr;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+    }
+
+    /* Левая часть (карусель) */
+    .modal-media {
+      background: #020617;
+      position: relative;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .carousel-main {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 55%, #020617 100%);
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-image {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .carousel-nav {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .carousel-btn {
+      pointer-events: auto;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      background: rgba(15, 23, 42, 0.9);
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #e5e7eb;
+      cursor: pointer;
+      margin: 0 8px;
+      font-size: 18px;
+    }
+
+    .carousel-btn:hover {
+      background: rgba(30, 64, 175, 0.95);
+    }
+
+    .carousel-thumbs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 2px 2px;
+      scrollbar-width: thin;
+    }
+
+    .carousel-thumb {
+      flex: 0 0 60px;
+      height: 46px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      background: #0f172a;
+    }
+
+    .carousel-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .carousel-thumb.active {
+      border-color: var(--ozon-blue);
+      box-shadow: 0 0 0 1px #e5e7eb;
+    }
+
+    /* Правая часть (описание) */
+    .modal-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-right: 8px;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 20px;
+      line-height: 1;
+      color: #6b7280;
+      padding: 2px 0 0 0;
+    }
+
+    .modal-close:hover {
+      color: #111827;
+    }
+
+    .modal-price {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ozon-blue-dark);
+      margin-top: 8px;
+    }
+
+    .modal-description {
+      font-size: 14px;
+      color: #374151;
+      line-height: 1.5;
+    }
+
+    .modal-info {
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .modal-footer-note {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      VARVARA<span>FADEEVA</span>
+    </div>
+    <div class="header-text">
+      Витрина готовых разработок: игры, курсы, рабочие тетради,
+      материалы для уроков и марафонов. Выбирайте карточку — смотрите детали и покупайте.
+    </div>
+  </header>
+
+  <main>
+    <h1 class="page-title">Онлайн материалы</h1>
+    <p class="page-subtitle">
+      Готовые разработки для занятий: можно использовать на платформе, в офлайне или онлайн.
+      Нажмите «Купить», чтобы посмотреть подробности, примеры страниц и оформить заказ.
+    </p>
+
+    <!--
+      ВНИМАНИЕ: СЕТКА КАРТОЧЕК ЗАПОЛНЯЕТСЯ ИЗ МАССИВА products В JS.
+      Сами карточки здесь не прописаны руками — всё рендерится скриптом ниже.
+    -->
+    <section class="products-grid" id="productsGrid">
+      <!-- Карточки появятся здесь из JS -->
+    </section>
+  </main>
+
+  <!-- ====== МОДАЛЬНОЕ ОКНО ====== -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <!-- Левая часть: карусель картинок -->
+      <div class="modal-media">
+        <div class="carousel-main">
+          <img src="" alt="" class="carousel-image" id="carouselImage">
+          <div class="carousel-nav">
+            <button class="carousel-btn" id="carouselPrev" aria-label="Предыдущее изображение">&#8249;</button>
+            <button class="carousel-btn" id="carouselNext" aria-label="Следующее изображение">&#8250;</button>
+          </div>
+        </div>
+        <div class="carousel-thumbs" id="carouselThumbs">
+          <!-- Миниатюры подставляются через JS -->
+        </div>
+      </div>
+
+      <!-- Правая часть: описание товара -->
+      <div class="modal-body">
+        <div class="modal-header-row">
+          <div class="modal-title" id="modalTitle"></div>
+          <button class="modal-close" id="modalClose" aria-label="Закрыть окно">&times;</button>
+        </div>
+
+        <div class="product-tag" id="modalTag"></div>
+
+        <div class="modal-price" id="modalPrice"></div>
+
+        <p class="modal-description" id="modalDescription"></p>
+
+        <p class="modal-info" id="modalExtra"></p>
+
+        <div class="modal-actions">
+          <!--
+            КНОПКУ "КУПИТЬ" МОЖНО ПОВЕСИТЬ НА ЛЮБУЮ ССЫЛКУ.
+            ССЫЛКА БЕРЁТСЯ ИЗ buyLink У КОНКРЕТНОГО ТОВАРА (см. массив products).
+          -->
+          <a href="#" target="_blank" class="btn btn-primary" id="modalBuyBtn">
+            Купить
+          </a>
+          <!-- Пример: кнопка на консультацию или чат -->
+          <a href="#" target="_blank" class="btn btn-ghost" id="modalAltBtn">
+            Задать вопрос
+          </a>
+        </div>
+
+        <div class="modal-footer-note">
+          После оплаты вы получите доступ к материалам и подробную инструкцию по использованию.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* 
+      ====== НАСТРОЙКА ТОВАРОВ ======
+      👉 Здесь вы настраиваете всю витрину.
+
+      Каждый объект в массиве products — это один товар.
+
+      Поля:
+      id           — уникальный идентификатор (любая строка).
+      title        — название товара.
+      short        — короткое описание для карточки.
+      description  — подробное описание для модального окна.
+      price        — текст с ценой (можно с валютой, из текста никуда не парсится).
+      tag          — маленький бейдж (тип, уровень, формат).
+      images       — массив ссылок на изображения для карусели.
+                     ПЕРВАЯ картинка в массиве попадает в превью карточки.
+      buyLink      — ссылка на страницу оплаты / лендинг / t.me / форма оплаты и т.п.
+      altLink      — альтернативная ссылка (например, на чат или форму обратной связи).
+    */
+
+    const products = [
+      {
+        id: "online",
+        title: "Материалы для онлайн уроков",
+        short: "Готовые уроки на платформе Взнания для учителя.",
+        description:
+          "В набор входит 10 сетов по 10 неправильных глаголов. Каждый сет — это готовый блок для урока: карточки, варианты игр, рабочие листы и подсказки для учителя. Материалы подходят под большинство популярных УМК (Own It!, Power Up, Spotlight, Starlight, Go Getter). Вы можете использовать их как в офлайне, так и онлайн (демонстрация экрана, печать, отправка ученикам).",
+        price: "1 900 ₽",
+        tag: "A2–B1 • грамматика",
+        images: [
+          "https://sun9-60.vkuserphoto.ru/s/v1/ig2/THzrEOmQBQh8CbR1ayfG-jwFwvDYvZmSjlbYGZ7cgKYgI-dd3VCn9UuslSgCUPKt0EQEqExtAXjY-RZPJ46561Zh.jpg?quality=95&as=32x18,48x27,72x41,108x62,160x91,240x137,360x206,480x274,540x309,640x366,720x411,1080x617,1280x731,1344x768&from=bu&cs=1344x0"
+        ],
+        buyLink: "https://example.com/pay/irregular-verbs",   // 👉 Замените на вашу реальную ссылку оплаты
+        altLink: "https://t.me/your_support_chat"             // 👉 Ссылка на чат/форму для вопросов
+      },
+      {
+        id: "own it",
+        title: "Материалы к учебнику Own it",
+        short: "Поурочные задания к учебнику",
+        description:
+          "Набор из 5 speaking-квестов для подростков (11–16 лет) на темы путешествий, блогинга, игр и соцсетей. Каждый квест содержит сценарий для учителя, карточки ролей, визуальные подсказки и задания на говорение. Формат легко адаптировать под мини-группы и индивидуальные занятия. Отлично работает на мотивацию и развитие свободной речи.",
+        price: "2 300 ₽",
+        tag: "B1 • говорение",
+        images: [
+          "https://sun9-85.vkuserphoto.ru/s/v1/ig2/HJZMShzLHGfR7wvmDvtNP16efVUWMlOwaXlmwFTjWodwD7JhCGw9LRe_toYY3JORMXtLK5rsT1rO2a6Gjy5H1FfA.jpg?quality=95&as=32x18,48x27,72x41,108x62,160x91,240x137,360x206,480x274,540x309,640x366,720x411,1080x617,1280x731,1344x768&from=bu&cs=1344x0"
+        ],
+        buyLink: "https://example.com/pay/speaking-quests",
+        altLink: "https://t.me/your_support_chat"
+      },
+      {
+        id: "own it",
+        title: "Halloween",
+        short: "Тематические материалы для проведения занятий",
+        description:
+          "Комплект для зимнего сезона: лексические игры, задания на чтение и говорение, сценарий зимней вечеринки, карточки для classroom games и готовые листы для домашних заданий. Материалы подойдут детям 7–12 лет. Можно использовать точечно или собрать из них полноценный тематический модуль на декабрь–февраль.",
+        price: "1 500 ₽",
+        tag: "A1–A2 • сезонный набор",
+        images: [
+          "https://sun9-53.vkuserphoto.ru/s/v1/ig2/af59R-69mc9E2shfxePEbMQkcrssYWBzoKkkyuX1iT8UwUzDBTEXuLw1mzBVCLzqiq6l5mReeJvqpZ1mToN_tPBC.jpg?quality=95&as=32x18,48x27,72x41,108x62,160x91,240x137,360x206,480x274,540x309,640x366,720x411,1080x617,1280x731,1344x768&from=bu&cs=1344x0"
+        ],
+        buyLink: "https://example.com/pay/winter-pack",
+        altLink: "https://t.me/your_support_chat"
+      }
+    ];
+
+    /* ====== КОНЕЦ НАСТРОЕК ТОВАРОВ ====== */
+
+    const productsGrid = document.getElementById("productsGrid");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalTag = document.getElementById("modalTag");
+    const modalPrice = document.getElementById("modalPrice");
+    const modalDescription = document.getElementById("modalDescription");
+    const modalExtra = document.getElementById("modalExtra");
+    const modalBuyBtn = document.getElementById("modalBuyBtn");
+    const modalAltBtn = document.getElementById("modalAltBtn");
+    const modalClose = document.getElementById("modalClose");
+
+    const carouselImage = document.getElementById("carouselImage");
+    const carouselThumbs = document.getElementById("carouselThumbs");
+    const carouselPrev = document.getElementById("carouselPrev");
+    const carouselNext = document.getElementById("carouselNext");
+
+    let currentProduct = null;
+    let currentSlide = 0;
+
+    // Рендер карточек товаров из массива products
+    function renderProducts() {
+      const fragment = document.createDocumentFragment();
+
+      products.forEach((product, index) => {
+        const card = document.createElement("article");
+        card.className = "product-card";
+
+        // Превью берём из первой картинки массива images
+        const previewImage = product.images && product.images.length > 0
+          ? product.images[0]
+          : "https://via.placeholder.com/800x500.png?text=No+Image";
+
+        card.innerHTML = `
+          <div class="product-image-wrapper">
+            <img src="${previewImage}" alt="${product.title}" class="product-image">
+          </div>
+          <div class="product-body">
+            <div class="product-title">${product.title}</div>
+            <div class="product-short">${product.short}</div>
+            <div class="product-meta">
+              <div>
+                <div class="product-price">${product.price}</div>
+              </div>
+              <div class="product-tag">${product.tag}</div>
+            </div>
+            <div style="margin-top: 10px; display: flex; justify-content: flex-end;">
+              <button class="btn btn-primary" data-index="${index}">
+                Купить
+              </button>
+            </div>
+          </div>
+        `;
+
+        fragment.appendChild(card);
+      });
+
+      productsGrid.appendChild(fragment);
+
+      // Навешиваем обработчики на кнопки "Купить"
+      productsGrid.addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-index]");
+        if (!button) return;
+        const index = Number(button.dataset.index);
+        openModal(products[index]);
+      });
+    }
+
+    // Открыть модальное окно с выбранным товаром
+    function openModal(product) {
+      currentProduct = product;
+      currentSlide = 0;
+
+      modalTitle.textContent = product.title;
+      modalTag.textContent = product.tag || "";
+      modalPrice.textContent = product.price;
+      modalDescription.textContent = product.description;
+
+      // Здесь можно написать доп. инфу — например, формат файлов, объём, условия лицензии
+      modalExtra.textContent = "Формат: PDF + DOCX (для редактирования). Персональная лицензия для одного преподавателя.";
+
+      // Ссылки:
+      modalBuyBtn.href = product.buyLink || "#";
+      modalAltBtn.href = product.altLink || "#";
+
+      // Рендерим карусель
+      renderCarousel();
+
+      modalBackdrop.classList.add("active");
+      modalBackdrop.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    // Закрыть модальное окно
+    function closeModal() {
+      modalBackdrop.classList.remove("active");
+      modalBackdrop.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      currentProduct = null;
+      currentSlide = 0;
+      carouselThumbs.innerHTML = "";
+      carouselImage.src = "";
+      carouselImage.alt = "";
+    }
+
+    // Рендер основной картинки и миниатюр карусели
+    function renderCarousel() {
+      if (!currentProduct || !currentProduct.images || currentProduct.images.length === 0) {
+        carouselImage.src = "https://via.placeholder.com/800x500.png?text=No+Image";
+        carouselImage.alt = currentProduct ? currentProduct.title : "Preview";
+        carouselThumbs.innerHTML = "";
+        return;
+      }
+
+      const images = currentProduct.images;
+      if (currentSlide < 0) currentSlide = 0;
+      if (currentSlide >= images.length) currentSlide = images.length - 1;
+
+      carouselImage.src = images[currentSlide];
+      carouselImage.alt = currentProduct.title + " — изображение " + (currentSlide + 1);
+
+      // Миниатюры
+      carouselThumbs.innerHTML = "";
+      images.forEach((src, index) => {
+        const thumb = document.createElement("div");
+        thumb.className = "carousel-thumb" + (index === currentSlide ? " active" : "");
+        thumb.innerHTML = `<img src="${src}" alt="Миниатюра ${index + 1}">`;
+        thumb.addEventListener("click", () => {
+          currentSlide = index;
+          renderCarousel();
+        });
+        carouselThumbs.appendChild(thumb);
+      });
+    }
+
+    // Переключение слайдов
+    function changeSlide(delta) {
+      if (!currentProduct || !currentProduct.images) return;
+      const total = currentProduct.images.length;
+      currentSlide = (currentSlide + delta + total) % total;
+      renderCarousel();
+    }
+
+    // Обработчики модального окна и карусели
+    modalClose.addEventListener("click", closeModal);
+
+    modalBackdrop.addEventListener("click", (event) => {
+      if (event.target === modalBackdrop) {
+        // Клик по фону закрывает модалку
+        closeModal();
+      }
+    });
+
+    carouselPrev.addEventListener("click", () => changeSlide(-1));
+    carouselNext.addEventListener("click", () => changeSlide(1));
+
+    // Закрытие по Esc
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modalBackdrop.classList.contains("active")) {
+        closeModal();
+      }
+    });
+
+    // Старт: рисуем карточки
+    renderProducts();
+  </script>
+</body>
+</html>
